@@ -37,7 +37,7 @@
   });
   const visited=new Set(locations.map(p=>p.code));
   const pictures=Array.from(document.querySelectorAll('.trip-grid [data-place]'));
-  const photoIds=new Set(film?["wuhan","shanghai","hua","song","lu","jiujiang","liuzhou","longhu","lanzhou","chengdu","sawu","luoyang","beijing","jinan","tai","wugong","jinzhou","harbin"]:pictures.map(p=>p.dataset.place));
+  const photoIds=new Set(film?["wuhan","shanghai","hua","song","lu","jiujiang","liuzhou","longhu","lanzhou","chengdu","sawu","luoyang","beijing","jinan","tai","wugong","jinzhou","harbin","zunyi"]:pictures.map(p=>p.dataset.place));
   const get=id=>locations.find(p=>p.id===id);
   const name=p=>text(p.en,p.cn);
   const region=p=>text(p.region,p.local);

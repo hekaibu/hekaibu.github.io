@@ -23,11 +23,11 @@
   <title>Travel — Hekai Bu</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <script defer src="assets/site.js?v=10"></script>
   <script defer src="assets/china-provinces.js?v=7"></script>
-  <script defer src="assets/travel-map.js?v=10"></script>
-  <link rel="stylesheet" href="assets/travel-map.css?v=10">
+  <script defer src="assets/travel-map.js?v=11"></script>
+  <link rel="stylesheet" href="assets/travel-map.css?v=11">
 </head>
 <body id="home" class="inner" data-title="卜河凯 · 旅行">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -63,6 +63,15 @@
     <h1 class="heading" data-zh="走过的地方">Where I’ve been</h1>
     <p class="lead"><span data-zh="黄河边的一杯三炮台茶，庐山的一次日出。点实心圆或地名，可以翻到那一站的照片。">A cup of Sanpaotai tea by the Yellow River. A sunrise on Mount Lu. Choose a solid dot or a place name to see the photos.</span></p>
     <div class="travel-map" id="places"></div>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const map = document.getElementById('places');
+        if (!map.childElementCount) {
+          map.hidden = true;
+          document.querySelector('.back-map').hidden = true;
+        }
+      });
+    </script>
     <noscript><p>Harbin · Jinzhou · Beijing · Jinan · Mount Tai · Lanzhou · Luoyang · Mount Song · Mount Hua · Mount Sawu · Shanghai · Chengdu · Wuhan · Jiujiang · Mount Lu · Changsha · Mount Longhu · Zunyi · Mount Wugong · Pingtan · Liuzhou · Shenzhen</p></noscript>
     <section class="photo-notes" id="travel-photos" tabindex="-1" aria-labelledby="album-heading">
       <div class="album-head">
@@ -89,6 +98,7 @@
       <figure data-place="lu"><a href="assets/photos/dusk.webp" class="shot" data-en="Sunrise on Mount Lu" data-cn="庐山日出"><img src="assets/photos/dusk-sm.webp" width="640" height="854" loading="lazy" decoding="async" alt="Sunrise on Mount Lu" data-alt="庐山日出"></a><figcaption><span data-zh="庐山">Mount Lu</span> <span data-zh="庐山日出">Sunrise on Mount Lu</span></figcaption></figure>
       <figure data-place="lu"><a href="assets/photos/horizon.webp" class="shot" data-en="Mount Lu · Morning light over the ridges" data-cn="庐山 · 山间的晨光"><img src="assets/photos/horizon-sm.webp" width="784" height="588" loading="lazy" decoding="async" alt="Morning light over the ridges" data-alt="山间的晨光"></a><figcaption><span data-zh="庐山">Mount Lu</span> <span data-zh="山间的晨光">Morning light over the ridges</span></figcaption></figure>
       <figure data-place="jiujiang"><a href="assets/photos/tower.webp" class="shot" data-en="Jiujiang · Pipa Pavilion at night" data-cn="九江 · 夜里的琵琶亭"><img src="assets/photos/tower-sm.webp" width="640" height="853" loading="lazy" decoding="async" alt="Pipa Pavilion at night" data-alt="夜里的琵琶亭"></a><figcaption><span data-zh="九江">Jiujiang</span> <span data-zh="夜里的琵琶亭">Pipa Pavilion at night</span></figcaption></figure>
+      <figure data-place="zunyi"><a href="assets/photos/zunyi-noodles.webp" class="shot" data-en="Zunyi · Mutton rice noodles" data-cn="遵义 · 羊肉粉"><img src="assets/photos/zunyi-noodles-sm.webp" width="720" height="540" loading="lazy" decoding="async" alt="Mutton rice noodles with a fried egg and fresh mint" data-alt="加了煎蛋和新鲜薄荷的羊肉粉"></a><figcaption><span data-zh="遵义">Zunyi</span> <span data-zh="羊肉粉">Mutton rice noodles</span></figcaption></figure>
       <figure data-place="liuzhou"><a href="assets/photos/river-lights.webp" class="shot" data-en="Liuzhou · Lights along the Liu River" data-cn="柳州 · 柳江两岸的灯火"><img src="assets/photos/river-lights-sm.webp" width="784" height="588" loading="lazy" decoding="async" alt="Lights along the Liu River" data-alt="柳江两岸的灯火"></a><figcaption><span data-zh="柳州">Liuzhou</span> <span data-zh="柳江两岸的灯火">Lights along the Liu River</span></figcaption></figure>
       <figure data-place="longhu"><a href="assets/photos/cliffwalk.webp" class="shot" data-en="Mount Longhu · Hanging coffin performance" data-cn="龙虎山 · 悬棺表演"><img src="assets/photos/cliffwalk-sm.webp" width="784" height="441" loading="lazy" decoding="async" alt="Hanging coffin performance" data-alt="悬棺表演"></a><figcaption><span data-zh="龙虎山">Mount Longhu</span> <span data-zh="悬棺表演">Hanging coffin performance</span></figcaption></figure>
       <figure data-place="longhu"><a href="assets/photos/shangqing.webp" class="shot" data-en="Mount Longhu · Shangqing Ancient Town" data-cn="龙虎山 · 上清古镇"><img src="assets/photos/shangqing-sm.webp" width="720" height="540" loading="lazy" decoding="async" alt="Shangqing Ancient Town" data-alt="上清古镇"></a><figcaption><span data-zh="龙虎山">Mount Longhu</span> <span data-zh="上清古镇">Shangqing Ancient Town</span></figcaption></figure>
@@ -127,7 +137,7 @@
   <div class="wrap">
     <p><span data-zh="科研、软件开发或摄影合作">For research, software or photography collaborations</span></p>
     <a class="mail" href="mailto:hekai_bu@whu.edu.cn">hekai_bu@whu.edu.cn <svg aria-hidden="true" class="icon "><use href="#out"/></svg></a>
-    <div class="end"><span>© Hekai Bu</span><a href="#home"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a></div>
+    <div class="end"><span>© Hekai Bu · <a href="modeling.html#permissions" data-zh="模特照片授权">Modeling photo permissions</a></span><a href="#home"><span data-zh="回到顶部">Back to top</span><svg aria-hidden="true" class="icon "><use href="#down"/></svg></a></div>
   </div>
 </footer>
 <dialog id="gallery" aria-label="Photo gallery" data-label="照片画廊">

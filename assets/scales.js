@@ -307,7 +307,18 @@ function depth(el,t){
   const blur=el===visuals[2]?Math.pow(smooth(.09,.77,t),1.55)*15:t*t*6;
   el.style.filter=changing?'blur('+blur.toFixed(2)+'px)':'none';
 }
+// The pinned scenes overlap. Load their large photographs as the camera approaches.
+const detailImages = chapters.map(el => el.querySelector('img[data-detail]'));
+function loadDetail(image){
+  if (!image?.dataset.detail) return;
+  const full = new Image();
+  full.onload = () => { image.src = full.src; };
+  full.src = image.dataset.detail;
+  delete image.dataset.detail;
+}
 function paint(raw){
+  if(raw > 0.35) loadDetail(detailImages[2]);
+  if(raw > 1.35) loadDetail(detailImages[3]);
   const p=Math.max(0,Math.min(4,raw));
   const current=Math.floor(p+.5);
   if(current!==active){
@@ -392,6 +403,15 @@ function measure(){
 }
 function configure(){
   const enabled=!motion.matches;
+  if(!enabled && 'IntersectionObserver' in window){
+    const nearby=new IntersectionObserver(entries=>{
+      for (const entry of entries) if(entry.isIntersecting){
+        loadDetail(entry.target);
+        nearby.unobserve(entry.target);
+      }
+    }, {rootMargin:'80% 0px'});
+    detailImages.forEach(img=>{if(img?.dataset.detail)nearby.observe(img)});
+  }
   if(enabled===ready)return;
   if(enabled){
     crystal ||= makeCrystal(canvas);
